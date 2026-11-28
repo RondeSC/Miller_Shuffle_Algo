@@ -23,7 +23,7 @@ int main(int argc, char **argv)
 	unsigned int chks;
 	float mean;
 	bool PRIG_err = false;
-	int stdChkSums[] = {6351454, 6397853, 6178469, 6402495 };
+	int stdChkSums[] = {6351454, 6397853, 6221742, 6402495 };
    
 	printf("\nFirst we'll valid the MillerShuffle algorithms' implementation ensuring that they'll deliver the performance\n"); 
 	printf("seen in their testing results during development. This is done by check-summing their output given specific\n"); 
@@ -31,14 +31,14 @@ int main(int argc, char **argv)
 	printf("Note that any changes in an algorithm can result in undesirable patterns in the shuffles produced.\n");
 
 	// verify algorithms
-	printf("\nChecksums for     MS_e    MS_lite  MS_Large:    (with Jan2026 update)\n");
+	printf("\nChecksums for     MS_e    MS_lite  MS_Large:    (Nov2026 update)\n");
 	printf(  "               ");
 	for (algo=5; algo<=7; algo++) {
 		chks=algoChkSum(algo);  // show algo chksum
 		printf("  %d",chks);
 		if (chks != stdChkSums[algo-4]) PRIG_err = true;
 	}
-	printf("\n should be:      6397853  6178469  6402495.\n");
+	printf("\n should be:      6397853  6221742  6402495.\n");
 
 	printf("\nMean must=256.0:");
 	for (algo=5; algo<=7; algo++) {
