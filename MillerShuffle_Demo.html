@@ -3,7 +3,8 @@
 <!-- source: https://github.com/RondeSC/Miller_Shuffle_Algo -->
 <!-- Ron Miller Jan 2025, Cobbled together from multiple development efforts -->
 <!-- Ron Miller Aug-Sep 2025, Expanded and Improved statistics and Graphing & Plotting -->
-<!-- Ron Miller Jan 2026, updated checksums for new & revised algos
+<!-- Ron Miller Jan 2026, updated checksums for new & revised algos -->
+<!-- Ron Miller Nov 2026, updated MS-lite checksum of improved version -->
 
 <!-- Note that some statistic calculations may have inaccuracies of ~0.5% (or 1/256) due to straight forward implementations -->
 <!-- That is tolerated, as statistics from a random datasets may vary +/-10% and the code to handle the odd case may add 20% complexity  -->
@@ -1165,21 +1166,21 @@
 		//----------------------------------------------------------------------------
 		//  show various MSA algo chksums   -   to validate c-js port
 		let randCut = 314159;
-		var ss = "<br/>Chksums and validity testing against Jan 2026 release version: <br/>";
+		var ss = "<br/>Chksums and validity testing against Nov 2026 release version: <br/>";
 		document.getElementById('chksumArea').innerHTML += ss;
 		ss = "";
 		randCut = 314159;
 		let chks = algoChkSum(5, randCut, 256);    ss = ss + " &nbsp; &nbsp; ChkSum &nbsp; &nbsp;MSA_e: &nbsp;" + chks;
 		chks = algoChkSum(6, randCut, 256);        ss = ss + "&nbsp; MS_lite: &nbsp;" + chks;
 		chks = algoChkSum(7, randCut, 256);        ss = ss + "&nbsp; MS_Large: &nbsp;" + chks;
-        ss = ss + "<br/>\n &nbsp; &nbsp; Expect: &nbsp; &nbsp; MSA_e= 6397853 &nbsp;MS_lite= 6178469 &nbsp;MS_Large= 6402495 \n<br/>"; // 2026 ver values
+        ss = ss + "<br/>\n &nbsp; &nbsp; Expect: &nbsp; &nbsp; MSA_e= 6397853 &nbsp;MS_lite= 6221742 &nbsp;MS_Large= 6402495 \n<br/>"; // Nov 2026 ver values
 		ss = ss + "<small>";
 
 		randCut = 0xFFFFFFFF;  // this catches all known and imagined edge cases
 		ss = ss + " &nbsp; &nbsp; &nbsp; 0FFFFFFFF: &nbsp;MSA_e: &nbsp;" + algoChkSum(5, randCut, 256);
 		ss = ss + " &nbsp;MS_lite: &nbsp;" + algoChkSum(6, randCut, 256);
 		ss = ss + " &nbsp;MS_Large: &nbsp;" + algoChkSum(7, randCut, 256);
-        ss += "<br/>\n &nbsp; &nbsp; &nbsp; &nbsp; expect: &nbsp; &nbsp; &nbsp; &nbsp; MSA_e= 6295546 &nbsp;MS_lite= 6102578  &nbsp;MS_Large= 6266442";
+        ss += "<br/>\n &nbsp; &nbsp; &nbsp; &nbsp; expect: &nbsp; &nbsp; &nbsp; &nbsp; MSA_e= 6295546 &nbsp;MS_lite= 6215735  &nbsp;MS_Large= 6266442";
 		document.getElementById('chksumArea').innerHTML += ss + "</small><br/>\n";
 
 		/***
@@ -1189,12 +1190,12 @@
 		ss = ss + " &nbsp; &nbsp; nItems=2: &nbsp; &nbsp; &nbsp; MSA_e: &nbsp;" + algoChkSum(5, randCut, 2);
 		ss = ss + " &nbsp;MS_lite: &nbsp;" + algoChkSum(6, randCut, 2);
 		ss = ss + " &nbsp;MS_Large: &nbsp;" + algoChkSum(7, randCut, 2);
-        ss += "<br/>\n &nbsp; &nbsp; &nbsp; &nbsp; expect: &nbsp; &nbsp; &nbsp; &nbsp; MSA_e= 81433 &nbsp;MS_lite= 81081 &nbsp;MS_Large= 79732 ";
+        ss += "<br/>\n &nbsp; &nbsp; &nbsp; &nbsp; expect: &nbsp; &nbsp; &nbsp; &nbsp; MSA_e= 81433 &nbsp;MS_lite= 83175 &nbsp;MS_Large= 79732 ";
 
 		ss = ss + "<br/> &nbsp; &nbsp; nItems=32768: &nbsp;MSA_e: &nbsp;" + algoChkSum(5, randCut, 32768);
 		ss = ss + " &nbsp;MS_lite: &nbsp;" + algoChkSum(6, randCut, 32768);
 		ss = ss + " &nbsp;MS_Large: &nbsp;" + algoChkSum(7, randCut, 32768);
-        ss += "<br/>\n &nbsp; &nbsp; &nbsp; &nbsp; expect: &nbsp; &nbsp; &nbsp; &nbsp; MSA_e= 4198164724 &nbsp;MS_lite= 4098180844 &nbsp;MS_Large= 4054925329 ";
+        ss += "<br/>\n &nbsp; &nbsp; &nbsp; &nbsp; expect: &nbsp; &nbsp; &nbsp; &nbsp; MSA_e= 4198164724 &nbsp;MS_lite= 4124059136 &nbsp;MS_Large= 4054925329 ";
 
 		ss = ss + "<br/> &nbsp; &nbsp; nItems=65536: &nbsp;MSA_e: &nbsp;" + algoChkSum(5, randCut, 65536);
 		ss = ss + " &nbsp;MS_lite: &nbsp;" + algoChkSum(6, randCut, 65536);
