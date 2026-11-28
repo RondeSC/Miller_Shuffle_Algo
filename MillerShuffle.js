@@ -22,6 +22,7 @@
 // Update Aug 2025: Improved MS-lite, removed MSA_d in favor of MAS_e and MS_lite, remove MS_b as not recomended albeit interesting
 // Update Jan 2026: Expanded the maxium # of items with MS_lite to 32,768 & MS_e to 65,536. 
 //    Optimized the randomizing constants being utilized. And added a MS_Large algo that can shuffle >4 billion items.
+// Update Nov 2026: Optimized MS_lite for low item count shuffles as well as support of sequential MixIDs or continuous inx++ operations
 
 // --------------------------------------------------------
 // Miller Shuffle, produces a shuffled Index given a base Index, a shuffle ID value and the length of the list being indexed.
@@ -79,7 +80,7 @@ function MillerShuffle(inx, shuffleID, listSize) {  //    aka:   MillerShuffleAl
 }
 
 
-// ---------------------- MS-Lite     Jan 2026 last update
+// ---------------------- MS-Lite     Nov 2026 last update (chksum:6221742)
 // Miller Shuffle lite, 
 // produces a shuffled Index given a base Index, a random seed and the length of the list being indexed
 // for each inx: 0 to nlim-1, unique indexes are returned in a pseudo "random" order.
@@ -100,6 +101,7 @@ function MillerShuffle_lite(inx, mixID, nlim) {
   var randR;
 
   if (nlim>32768) return 0;
+  mixID = Number(BigInt.asUintN(32, BigInt(5039 * mixID)));  // insure incoming mixIDs have a minimum of randomization
   randR = Number(BigInt.asUintN(32, BigInt(mixID) ^ (BigInt(13 * Math.floor(inx / nlim)))));   //  have inx overflow effect the mix
   si = ((randR % nlim) + inx) % nlim;    // carefully cut the deck
 
