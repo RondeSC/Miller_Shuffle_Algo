@@ -75,5 +75,48 @@ The new MS-Large gets on average <0.1 repeated shuffles in a million.
 The MSA-e algo will produce a unique shuffle (of 52 items) for each of the >4 billion possible ShuffleID values.
 All 3 algos now support shuffling item counts down to 2, even 1 ;~}
 
+ Oct-Nov 2026 Update
+--------------------
+------  Interesting Observation:  
+I did perhaps 50 different randomness performance and behavioral aspect measurements on each shuffle algo. With most the tests the MSA PRIGS perform close to if not equivalent to that of the F-Y (Fisher-Yates) algo. In a couple of measures MSAs yield notably better results. 
+To my surprise, in one measure the F-Y performance is significantly worse. That is when used to shuffle very few items (\<10). Found while testing for duplicated sequences (produced from multiple sequential shuffles). I attribute this to the fact that the F-Y algo utilizes a PRNG (like rand()),  which often struggle with modulo bias or limited entropy when generating very small integers. Some coin flipping test metrics when driven by F-Y may also reveal this adverse anomaly. 
+Sample test results can be viewed here:  [PRIG_low_item_Shuffles.docx](https://docs.google.com/document/d/1iCRy2qHeUxYYUjgs3h0F_6d9ZPMQFOwr/edit?usp=sharing&ouid=117423860089337488055&rtpof=true&sd=true)
+
+As an application example, I do use shuffles of 4 moles, to choose from for popping up, in my Wac-a-mole implementations. In the code segment below 'PRIG' is #defined as 'MillerShuffle_lite'
+
+```cpp
+  // ------------- was utilizing the random function to select mole locations  
+    // mloc = random(1, 5);
+    // MOLE[mloc] = 1;
+    // if (numMoles > 1) {
+    //   mloc = ((mloc + random(0, 3)) % 4) + 1;  // being sure not to select the same one
+    //   MOLE[mloc] = 1;  // add in second mole
+    //   if (numMoles > 2) { // add in a third mole
+    //     mloc = ((mloc + random(0, 2)) % 4) + 1;
+    //     if (MOLE[mloc] == 1) mloc = (mloc % 4) + 1; // avoid collision, much of the time
+    //     MOLE[mloc] = 1;
+    //   }
+    // }
+    // ------------- now instead use PRIG function to select mole locations
+    setID++; // get another set
+    for (int i=0; i<numMoles; i++)  MOLE[ PRIG(i,setID,4) +1 ] = 1;
+```
+
+On related MSA features, the supported use of continuous incrementing of the 'inx' input or the use of sequential 'mixID's is supported by all the MS Algos, it is perhaps more applicable with MS-lite and low item count, which I find very useful in game design.
+Therefore I have devised an improvement, to this end, for the MS-lite algorithm.
+
+View the performance of MS-lite vs an updated version MS-lite.  (the final new version is even better yet)
+[MSlite_seqID_lowN_rehav](https://docs.google.com/document/d/13T37UaCY-E3B1ctJzPm8K57zpi1kxiajeOOSD8nWAes/edit?usp=sharing)
+
+NEW MS-lite, in use for shuffles of item counts \<=16 is much better than F-Y or even MSA-e (& still better up to item counts of 26).  
+  MS-lite NEW is:  
+ * A little better in general shuffle randomness
+ * Better inter-shuffle randomness
+ * Much better with low item count shuffles
+ * Very much better with sequential 'mixID's operation
+ * Very much better with continuous 'inx'++ operations
+ * Behaves equally well with a 15 or 16 bit PRNG driving the mixID as with a 32bit variation.
+ 
+MSA_e and MS_Large potentially could be updated with a similar 1-line change for improvement in some use cases, but that would necessitate a search for compatible and effective constants and extensive regression testing, which I don't feel a strong enough need for. I'm happy with MS-lite for my recreational computing.
 
 
