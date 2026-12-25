@@ -78,7 +78,7 @@ All 3 algos now support shuffling item counts down to 2, even 1 ;~}
  Oct-Nov 2026 Update
 --------------------
 ------  Interesting Observation:  
-I did perhaps 50 different randomness performance and behavioral aspect measurements on each shuffle algo. With most the tests the MSA PRIGS perform close to if not equivalent to that of the F-Y (Fisher-Yates) algo. In a couple of measures MSAs yield notably better results. 
+I did perhaps 50 different randomness performance and behavioral aspect measurements on each shuffle algo. With most the tests the MSA PRIGs perform close to if not equivalent to that of the F-Y (Fisher-Yates) algo. In a couple of measures MSAs yield notably better results. 
 To my surprise, in one measure the F-Y performance is significantly worse. That is when used to shuffle very few items (\<10). Found while testing for duplicated sequences (produced from multiple sequential shuffles). I attribute this to the fact that the F-Y algo utilizes a PRNG (like rand()),  which often struggle with modulo bias or limited entropy when generating very small integers. Some coin flipping test metrics when driven by F-Y may also reveal this adverse anomaly. 
 Sample test results can be viewed here:  [PRIG_low_item_Shuffles.docx](https://docs.google.com/document/d/1iCRy2qHeUxYYUjgs3h0F_6d9ZPMQFOwr/edit?usp=sharing&ouid=117423860089337488055&rtpof=true&sd=true)
 
@@ -117,6 +117,23 @@ NEW MS-lite, in use for shuffles of item counts \<=16 is much better than F-Y or
  * Very much better with continuous 'inx'++ operations
  * Behaves equally well with a 15 or 16 bit PRNG driving the mixID as with a 32bit variation.
  
-MSA_e and MS_Large potentially could be updated with a similar 1-line change for improvement in some use cases, but that would necessitate a search for compatible and effective constants and extensive regression testing, which I don't feel a strong enough need for. I'm happy with MS-lite for my recreational computing.
+MSA_e and MS_Large potentially could be updated with a similar 1-line change for improvement in some use cases, but that would necessitate a search for compatible and effective constants and extensive regression testing, which I don't feel a strong enough need for. I'm happy with MS-lite for my low item count recreational computing.
 
+_Dec 2026:_  
+Through some newly devised tests I was able to improve the recent MS-lite update an additional 2-15% for test suites involving low item counts and continuous inx++ mixID++ operations (& an order of multitude on one test).
+  
+_Additional observations:_  
+I improved the testing to tally the number of repeated 52 card shuffles (within 500 million shuffles).
+For MSA-e and F-Y algos my original hashing test battery detected none (not even within 4 billion).
+My new tests report 28 repeats (out of 500 million) for MSA-e and 137048504 repeats (with the 1st@:268435456) when using the F-Y algo.
+This does make sense in that the Fisher-Yates algo uses 51 random values per shuffle (same as the item count-1). With a 32bit PRNG all of its values will be exhausted in 84,200,000 shuffles. 
+Since it takes multiple random values to hash test a shuffle it could take some time before the values are in sync with some earlier point of generating shuffles, Hence the difference between 84M and 268M. 
+After the first repeat was detected 137 million more were, but all subsequent 232M are possibly repeats but not all were detected by my hashing test.
+The reason that nearly all MSA shuffles are unique is that it only takes one 'mixID' random 32bit value per shuffle (for a possibility of 4+ billion unique shuffles, I got only 400 repeats/4Bil).
+This also means that the more items in a shuffle the fewer unique ones that a F-Y algo can produce, while the number for MSA-e remains at >4 billion. 
+
+Most all my prior testing for repeated shuffles has been done on 52 item shuffles, where I have been seeing ~equivalent time, regardless of algorithm, to get all the shuffled items. I have just now done time tests with larger sets. 
+I find that for shuffles of 500 items the F-Y algo takes 3 times as long as it does for a MSA algorithm, and with 1000 items 6 times (for 4000 ~24x times). Whereas with a MSA shuffle all items were gotten in virtually the same amount of time regardless of the quantity.
+This may have been predictable, but I didn't realize just how much more the cost of array memory value shuffling would be compared to obtaining each value computationally. I am sure it is a matter of memory bus access compared to cached execution flow.
+I didn't realize just how much more the cost of array memory value shuffling would be compared to obtaining each value computationally. 
 
