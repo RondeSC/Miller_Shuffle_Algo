@@ -23,7 +23,7 @@
 // Update Jan 2026: Expanded the maxium # of items with MS_lite to 32,768 & MS_e to 65,536. 
 //    Optimized the randomizing constants being utilized. And added a MS_Large algo that can shuffle >4 billion items.
 // Update Nov 2026: Optimized MS_lite for low item count shuffles as well as support of sequential MixIDs or continuous inx++ operations
-
+// Update Dec 2026: optimize MS-lite further for low item count and use of mixID++ or continuous inx++ operations (rather than new random 'mixID's).
 
 #include <stdint.h>
 #include "MillerShuffle.h"
@@ -102,7 +102,7 @@ uint32_t MillerShuffleAlgo_e(uint32_t inx, uint32_t shuffleID, uint32_t listSize
 // This variation now performs on par with what MSA_d did. And is used by DDesk_Shuffle.
 // Produces millions of unique shuffles (generally >100,000 before any get repeated).
 
-// MS_Lite		Nov 2026 last update   (chksum:6221742)
+// MS_Lite		Dec 2026 last update   (chksum:6329216)
 // For a given 'MixID'&'nlim' it will give out Pseudo Random Indexes of 0 to nlim-1 for provided 'inx's in the same range.
 // Producing very highly random shuffles of 2 to 32768 items.
 //
@@ -118,7 +118,7 @@ unsigned short int MillerShuffle_lite(unsigned short inx, unsigned long mixID, u
 	const unsigned short p1 = 52639, p2 = 33703;   // key prime #s > nlim
 
 	if (nlim == 0 || nlim > 32768) return 0;
-	mixID = (857 * mixID) ^ (877 * (inx / nlim));  // ensure randomity of incoming 'mixID's and have 'inx' overflows also mix things up.
+	mixID = (971 * mixID) ^ (599 * (inx / nlim + 1));  // ensure randomity of incoming 'mixID's and have 'inx' overflows also mix things up.
 	si = (inx + (mixID % nlim)) % nlim;  // carefully cut the deck
 
 	r1 = mixID % 1063;	// set of fixed randomizing values
